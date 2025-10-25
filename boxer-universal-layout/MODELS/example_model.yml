@@ -1,0 +1,99 @@
+name: Example Model
+description: A universal Boxer layout model configuration
+version: 1.0
+controls:
+  arm_switch: 
+    type: 2-pos
+    position: down
+    description: Disarm
+  prearm_switch:
+    type: momentary
+    description: Hold to allow arming
+  throttle_cut_switch:
+    type: 2-pos
+    position: up
+    description: Live throttle
+  gps_rescue_switch:
+    type: 2-pos
+    position: down
+    description: Off
+  turtle_switch:
+    type: 2-pos
+    position: down
+    description: Not ready
+  tune_switch:
+    type: 2-pos
+    position: down
+    description: Tune off
+  mode_bank_switch:
+    type: 3-pos
+    description: Mode bank selector
+  rate_bank_switch:
+    type: 2-pos
+    description: Rate bank selector
+  wheels:
+    - name: W1
+      default_function: Camera tilt
+    - name: W2
+      default_function: vTX power step
+  beeper:
+    type: momentary
+    description: Press for beeper, long-press to save home
+modes:
+  - name: Indoor Angle
+    id: 1
+    settings:
+      rates: low
+      expo: high
+      pid_profile: 1
+  - name: Indoor Horizon
+    id: 2
+    settings:
+      rates: low-mid
+      expo: medium
+      pid_profile: 1
+  - name: Indoor Acro
+    id: 3
+    settings:
+      rates: mid
+      expo: high
+      pid_profile: 1
+  - name: Outdoor Angle
+    id: 4
+    settings:
+      rates: mid
+      expo: low
+      pid_profile: 2
+  - name: Outdoor Horizon
+    id: 5
+    settings:
+      rates: mid-high
+      expo: medium
+      pid_profile: 2
+  - name: Outdoor Acro
+    id: 6
+    settings:
+      rates: high
+      expo: low
+      pid_profile: 2
+safety_features:
+  throttle_cut: true
+  prearm: true
+  gps_rescue: true
+  turtle_mode: true
+  voice_alerts: 
+    - armed
+    - disarm
+    - rescue
+    - tune_on
+    - tune_off
+    - mode1
+    - mode2
+    - mode3
+    - mode4
+    - mode5
+    - mode6
+  telemetry_locks:
+    - rssi_threshold: X
+    - vbat_threshold: Y
+    - gps_rescue_sats: N
